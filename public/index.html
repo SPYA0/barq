@@ -7,7 +7,7 @@
   <meta name="description" content="مكتب البرق للحاسبات في المنصور، عمارة الجادرجي: تجميعات كيمنك جاهزة وشاشات ألعاب، نقداً أو بالأقساط عن طريق كي كارد وماستر كارد الرافدين، مع توصيل لكل المحافظات.">
   <meta name="theme-color" content="#120E3A">
   <meta property="og:title" content="البرق للحاسبات — تجميعات وشاشات كيمنك">
-  <meta property="og:description" content="اختار ميزانيتك والتجميعة جاهزة. نقداً أو بالأقساط، توصيل لكل المحافظات.">
+  <meta property="og:description" content="تجميعات وشاشات كيمنك نقداً أو بالأقساط، مع توصيل لكل المحافظات.">
   <meta property="og:image" content="img/cover.webp">
   <meta property="og:locale" content="ar_IQ">
   <link rel="icon" href="img/logo-full.webp">
@@ -28,8 +28,8 @@
         <span class="brand__name">البرق <span>للحاسبات</span></span>
       </a>
       <nav class="nav" aria-label="أقسام الموقع">
-        <a href="#pick">التجميعات</a>
-        <a href="#monitors">الشاشات</a>
+        <a href="#products" data-go="pc">التجميعات</a>
+        <a href="#products" data-go="mon">الشاشات</a>
         <a href="#installments">الأقساط</a>
         <a href="#visit">موقعنا</a>
       </nav>
@@ -42,38 +42,20 @@
   </header>
 
   <main id="main">
-    <!-- ============ الهيرو: مختار الميزانية (العنصر المميز بالموقع) ============ -->
-    <section class="pick" id="pick" aria-labelledby="pickTitle">
-      <div class="wrap pick__grid">
-        <div class="pick__copy">
-          <h1 id="pickTitle">حدد ميزانيتك،<br>والتجميعة جاهزة.</h1>
-          <p class="lede">خمس تجميعات مجرَّبة من مكتب البرق، من مليون و300 ألف إلى 3 ملايين دينار. نقداً أو بالأقساط، والتوصيل لكل المحافظات.</p>
-
-          <!-- الشريط: كل محطة = تجميعة. يتولد من PRODUCTS (type: "pc") بالـ app.js -->
-          <div class="rail" id="rail" role="radiogroup" aria-label="اختار الميزانية">
-            <div class="rail__track" aria-hidden="true"><i class="rail__fill" id="railFill"></i></div>
-            <div class="rail__stops" id="railStops"></div>
+    <!-- ============ الهيرو (مقدمة بسيطة) ============ -->
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <h1 id="heroTitle">تجميعات وشاشات كيمنك<br>نقداً أو بالأقساط.</h1>
+          <p class="lede" id="heroLede">مكتب البرق للحاسبات بالمنصور، عمارة الجادرجي. تجميعات جاهزة وشاشات ألعاب، والتوصيل لكل المحافظات.</p>
+          <div class="hero__actions">
+            <a class="btn btn--bolt" href="#products">تصفح المنتجات</a>
+            <a class="btn btn--ghost" id="heroWa" href="#" target="_blank" rel="noopener">راسلنا بالواتساب</a>
           </div>
-
-          <article class="build" id="build" aria-live="polite">
-            <header class="build__head">
-              <h2 class="build__name" id="buildName"></h2>
-              <p class="build__use" id="buildUse"></p>
-            </header>
-            <dl class="build__specs" id="buildSpecs"></dl>
-            <div class="build__buy">
-              <p class="price"><span class="price__num" id="buildPrice"></span> <span class="price__cur">د.ع</span><small>نقداً — والأقساط متوفرة</small></p>
-              <div class="build__actions">
-                <button class="btn btn--bolt" type="button" id="buildAdd">أضف للسلة</button>
-                <button class="btn btn--ghost" type="button" id="buildMore">التفاصيل والإعلان</button>
-              </div>
-            </div>
-          </article>
         </div>
-
-        <div class="pick__visual" aria-hidden="true">
-          <div class="halo" id="halo"></div>
-          <img class="pick__img" id="buildImg" src="img/pc-1690.webp" alt="" width="460" height="630">
+        <div class="hero__visual" aria-hidden="true">
+          <div class="halo"></div>
+          <img class="hero__img" src="img/pc-2415.webp" alt="" width="460" height="630">
         </div>
       </div>
     </section>
@@ -88,32 +70,20 @@
       </ul>
     </section>
 
-    <!-- ============ جدول المقارنة ============ -->
-    <section class="sec" id="compare" aria-labelledby="compareTitle">
+    <!-- ============ المنتجات (التجميعات والشاشات بنفس البطاقة) ============
+         البطاقات تتولد من PRODUCTS بالـ app.js. الفلتر يعتمد على type: "pc" / "mon". -->
+    <section class="sec sec--alt" id="products" aria-labelledby="prodTitle">
       <div class="wrap">
         <div class="sec__head">
-          <h2 id="compareTitle">قارن التجميعات الخمس</h2>
-          <p>نفس الأسعار المنشورة بصفحتنا. اضغط على أي تجميعة حتى تشوفها فوق.</p>
+          <h2 id="prodTitle">المنتجات</h2>
+          <p>الأسعار من آخر منشورات صفحتنا. اضغط على الصورة حتى تشوف المواصفات الكاملة والإعلان.</p>
         </div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="جدول مقارنة التجميعات">
-          <table class="compare" id="compareTable"></table>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ الشاشات ============ -->
-    <section class="sec sec--alt" id="monitors" aria-labelledby="monTitle">
-      <div class="wrap">
-        <div class="sec__head">
-          <h2 id="monTitle">شاشات الكيمنك</h2>
-          <p>من 24 إنش بـ 240Hz إلى 4K. كلها متوفرة بالمكتب وتنباع مع التجميعة أو لوحدها.</p>
-        </div>
-        <div class="chips" role="group" aria-label="تصفية الشاشات" id="monFilter">
+        <div class="chips" role="group" aria-label="تصفية المنتجات" id="prodFilter">
           <button type="button" class="chip is-on" data-f="all" aria-pressed="true">الكل</button>
-          <button type="button" class="chip" data-f="fast" aria-pressed="false">للمنافسة (240Hz فأكثر)</button>
-          <button type="button" class="chip" data-f="sharp" aria-pressed="false">دقة عالية (2K و 4K)</button>
+          <button type="button" class="chip" data-f="pc" aria-pressed="false">التجميعات</button>
+          <button type="button" class="chip" data-f="mon" aria-pressed="false">الشاشات</button>
         </div>
-        <div class="mons" id="monGrid"></div>
+        <div class="cards" id="prodGrid"></div>
       </div>
     </section>
 
@@ -277,7 +247,7 @@
         <dl class="modal__specs" id="modalSpecs"></dl>
         <p class="price"><span class="price__num" id="modalPrice"></span> <span class="price__cur">د.ع</span></p>
         <p class="hint" id="modalSrc"></p>
-        <div class="build__actions">
+        <div class="modal__actions">
           <button class="btn btn--bolt" type="button" id="modalAdd">أضف للسلة</button>
           <a class="btn btn--ghost" id="modalAsk" href="#" target="_blank" rel="noopener">اسأل عنها بالواتساب</a>
         </div>

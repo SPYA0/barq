@@ -7,11 +7,12 @@ https://www.facebook.com/profile.php?id=100078281893300
 ## Structure
 ```
 public/
-  index.html     page markup (Arabic, RTL). Sections: hero budget picker → facts → compare table
-                 → monitors → installments → services + custom-build form → gallery → visit → footer
+  index.html     page markup (Arabic, RTL). Sections: simple hero → facts → products grid (PCs and
+                 monitors in the SAME card, filter chips الكل/التجميعات/الشاشات) → installments
+                 → services + custom-build form → gallery → visit → footer
   styles.css     all styling. Theme = CSS variables in :root (indigo #120E3A + lightning amber #FFB51C,
                  taken from the page's logo/cover). Re-theme by editing :root only.
-  app.js         vanilla JS: budget rail, compare table, monitor filters, details dialog,
+  app.js         vanilla JS: product grid + filters, details dialog,
                  cart (localStorage key "barq-cart-v1"), WhatsApp checkout, custom-build form.
   products.js    SHOP (phones, address, hours, links) + PRODUCTS (10 items) + SPEC_LABELS.
   img/           product cut-outs (*.webp), original FB posters (*-poster.webp), work-*.webp
@@ -21,7 +22,10 @@ wrangler.jsonc   Cloudflare Worker, static assets only (`npx wrangler deploy`)
 
 ## Catalogue (Ahmed asked for 10 products only)
 - 5 ready builds, prices from the 29 Nov 2026 post (1,300,000 → 3,000,000 IQD).
-  `type: "pc"` items drive the hero rail AND the compare table automatically.
+- PCs and monitors are listed the same way (Ahmed asked for PCs to be "normal with the monitors";
+  an earlier budget-picker hero + comparison table was removed). Grid order: PCs then monitors,
+  cheapest first; 5 columns on wide screens = one row of PCs, one row of monitors.
+- `chips` on each product = the 3–4 short specs shown on its card; `specs` = full list in the dialog.
 - 5 monitors (AOC 24G11ZE, Q27G40E, C27G4Z from the 12 Nov 2026 post; Samsung Odyssey G4 and
   Gigabyte M28U from 21 Nov 2026 posts).
 - Each product has `src` = date of the post the price came from (shown in the details dialog).
