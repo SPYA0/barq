@@ -1,0 +1,11 @@
+// Cloudflare Worker (static assets only) — موقع البرق للحاسبات
+// النشر: npx wrangler deploy   → يطلع على barq.<account>.workers.dev
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "barq",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
